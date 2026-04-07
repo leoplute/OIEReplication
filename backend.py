@@ -32,9 +32,30 @@ def run_oie(df, n_clusters=3, max_depth=4, contamination=0.1):
         rules = tree.export_text(dt, feature_names=list(df.columns))
 
         results[cluster_id] = {
-            "rules": rules,
+            "rules": parse_outlier_rules(tree.export_text(dt, feature_names=list(df.columns))),
             "num_outliers": (cluster_labels == -1).sum(),
             "num_inliers": (cluster_labels == 1).sum()
         }
 
     return results
+
+
+def parse_outlier_rules(rules_text):
+    lines = rules_text.split('\n')
+    path = []
+    outlier_rules = []
+
+    for line in lines:
+        if not line.strip():
+            continue
+        depth = line.count('|   ')
+        condition = line.strip().lstrip('|--- ').strip()
+
+        path = path[:depth]
+
+        if 'class: -1' in condition:
+            outlier_rules.append(" AND ".join(path) + " -> Outlier")
+        else:
+            path.append(condition)
+
+    return outlier_rules

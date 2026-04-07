@@ -34,4 +34,5 @@ if file:
         for cluster_id, data in results.items():
             st.subheader(f"Cluster {cluster_id}")
             st.write(f"Outliers: {data['num_outliers']} | Inliers: {data['num_inliers']}")
-            st.text(data['rules'])
+            for rule in data['rules']:
+                st.markdown(f"- {rule}")
