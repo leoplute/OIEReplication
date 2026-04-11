@@ -5,13 +5,9 @@ A reproduction of the OIE system from SIGMOD 2025. Takes a CSV dataset, detects 
 ## How to Run
 
 1. Install dependencies:
-```
-pip3 install streamlit pandas scikit-learn
-```
+pip3 install streamlit pandas scikit-learn matplotlib
 
 2. Run the app:
-```
 streamlit run frontend.py
-```
 
-3. Upload a CSV, adjust the settings sliders, and hit **Run OIE**.
+3. Upload a CSV, adjust the settings sliders, and hit 'Run OIE'.
